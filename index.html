@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#14101c">
+  <title>NutriCalc Android - Calorie Tracker</title>
+  
+  <!-- PWA Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Android Status Bar Styles -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- Material Symbols and Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Mock Android Device Wrapper -->
+  <div class="device-container" id="device-container">
+    
+    <!-- Mock Android Status Bar -->
+    <div class="status-bar">
+      <div class="time" id="status-time">12:30</div>
+      <div class="icons">
+        <span class="material-symbols-rounded">signal_cellular_4_bar</span>
+        <span class="material-symbols-rounded">wifi</span>
+        <span class="material-symbols-rounded">battery_charging_80</span>
+      </div>
+    </div>
+
+    <!-- App Header -->
+    <header class="app-header">
+      <div class="app-title">
+        <span class="material-symbols-rounded">local_fire_department</span>
+        <span>NutriCalc</span>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">
+        <span class="material-symbols-rounded" id="theme-toggle-icon">light_mode</span>
+      </button>
+    </header>
+
+    <!-- Scrollable Content Area -->
+    <main class="app-content" id="app-content">
+
+      <!-- ================= DASHBOARD VIEW ================= -->
+      <section id="view-dashboard" class="view active">
+        <!-- Daily Progress Circle -->
+        <div class="md3-card daily-summary">
+          <div class="progress-circle-container">
+            <svg width="130" height="130">
+              <circle class="progress-circle-bg" cx="65" cy="65" r="54"></circle>
+              <circle class="progress-circle-bar" id="dashboard-progress-ring" cx="65" cy="65" r="54" stroke-dasharray="339.292" stroke-dashoffset="339.292"></circle>
+            </svg>
+            <div class="progress-text">
+              <div class="progress-number" id="dashboard-calories">0</div>
+              <div class="progress-label">kcal left</div>
+            </div>
+          </div>
+          <div class="daily-macros">
+            <!-- Protein -->
+            <div class="macro-bar-container macro-protein">
+              <div class="macro-label-row">
+                <span>Protein</span>
+                <span id="dashboard-protein-val">0g</span>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar-fill" id="dashboard-protein-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- Carbs -->
+            <div class="macro-bar-container macro-carbs">
+              <div class="macro-label-row">
+                <span>Carbs</span>
+                <span id="dashboard-carbs-val">0g</span>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar-fill" id="dashboard-carbs-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <!-- Fat -->
+            <div class="macro-bar-container macro-fat">
+              <div class="macro-label-row">
+                <span>Fat</span>
+                <span id="dashboard-fat-val">0g</span>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar-fill" id="dashboard-fat-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- History/Log List -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 class="headline" style="font-size: 18px; margin: 0;">Today's Meal Log</h3>
+            <button class="md3-btn btn-filled" id="btn-dashboard-add-food" style="padding: 6px 14px; font-size: 12px;">
+              <span class="material-symbols-rounded" style="font-size: 16px;">add</span> Log Food
+            </button>
+          </div>
+          <div id="dashboard-log-list">
+            <!-- Dynamic elements will be inserted here -->
+            <div class="empty-state">
+              <span class="material-symbols-rounded">restaurant</span>
+              <p>No meals logged today. Use the calculator to begin!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CALCULATOR VIEW ================= -->
+      <section id="view-calc" class="view">
+        <!-- Live Totals MD3 Card -->
+        <div class="md3-card" style="background-color: var(--primary-container); border: none; color: var(--on-primary-container);">
+          <div class="calculator-header">
+            <div>
+              <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8;">Total Recipe Calories</div>
+              <h2 id="calc-total-calories" style="font-size: 32px; font-weight: 800; font-family: 'Outfit', sans-serif; margin-top: 4px;">0 kcal</h2>
+            </div>
+            <span class="material-symbols-rounded" style="font-size: 40px;">calculate</span>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px; font-weight: 600; border-top: 1px solid var(--outline-variant); padding-top: 12px; opacity: 0.9;">
+            <div>Protein: <span id="calc-total-protein">0</span>g</div>
+            <div>Carbs: <span id="calc-total-carbs">0</span>g</div>
+            <div>Fat: <span id="calc-total-fat">0</span>g</div>
+          </div>
+        </div>
+
+        <!-- Selected Recipe Items -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 class="headline" style="font-size: 18px;">Recipe Ingredients</h3>
+            <button class="md3-btn btn-tonal" id="btn-add-ingredient-sheet" style="padding: 6px 14px; font-size: 12px;">
+              <span class="material-symbols-rounded" style="font-size: 16px;">add</span> Add Item
+            </button>
+          </div>
+          
+          <div class="ingredient-list" id="calc-ingredient-list">
+            <!-- Dynamic calculation rows go here -->
+            <div class="empty-state">
+              <span class="material-symbols-rounded">flatware</span>
+              <p>Add vegetables or meats to start calculating!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recipe Save Option -->
+        <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="form-group" id="meal-save-form" style="display: none;">
+            <input type="text" id="calc-meal-name" class="form-input" placeholder="Meal Name (e.g. Chicken Salad)">
+          </div>
+          <button class="md3-btn btn-filled btn-full" id="btn-save-meal" style="display: none;">
+            <span class="material-symbols-rounded">save</span> Save to Daily Log
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= FOOD LIBRARY VIEW ================= -->
+      <section id="view-library" class="view">
+        <div class="form-group">
+          <input type="text" id="library-search" class="form-input" placeholder="Search vegetables or meats...">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div>
+            <h3 class="headline" style="font-size: 16px; margin-bottom: 8px; color: var(--secondary);">Vegetables</h3>
+            <div class="ingredient-list" id="library-vegetable-list">
+              <!-- Vegetable lists -->
+            </div>
+          </div>
+
+          <div>
+            <h3 class="headline" style="font-size: 16px; margin-bottom: 8px; color: var(--tertiary);">Meats</h3>
+            <div class="ingredient-list" id="library-meat-list">
+              <!-- Meat lists -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Float FAB to add Custom Items -->
+        <button class="fab" id="btn-open-custom-item-sheet" aria-label="Add Custom Food">
+          <span class="material-symbols-rounded" style="font-size: 28px;">post_add</span>
+        </button>
+      </section>
+
+      <!-- ================= SETTINGS VIEW ================= -->
+      <section id="view-settings" class="view">
+        <div class="settings-list">
+          <div class="settings-item">
+            <div class="settings-info">
+              <div class="settings-title">Daily Calorie Target</div>
+              <div class="settings-desc">Set your daily target to compute caloric deficits/surpluses</div>
+            </div>
+            <div class="weight-input-container">
+              <input type="number" id="settings-calorie-target" class="weight-val" value="2000" style="width: 70px;">
+              <span class="weight-unit">kcal</span>
+            </div>
+          </div>
+
+          <div class="settings-item">
+            <div class="settings-info">
+              <div class="settings-title">Dark Mode Theme</div>
+              <div class="settings-desc">Enable dynamic dark display skin</div>
+            </div>
+            <label class="md3-switch">
+              <input type="checkbox" id="settings-theme-switch" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="settings-item" style="border: 1px solid var(--tertiary);">
+            <div class="settings-info">
+              <div class="settings-title" style="color: var(--tertiary);">Reset Storage Data</div>
+              <div class="settings-desc">Clear calorie logs and custom food list database</div>
+            </div>
+            <button class="icon-btn" id="btn-reset-data" style="color: var(--tertiary);">
+              <span class="material-symbols-rounded">delete_forever</span>
+            </button>
+          </div>
+
+          <div class="md3-card" style="margin-top: 16px;">
+            <h4 class="headline" style="font-size: 14px; margin-bottom: 6px;">Android PWA App Settings</h4>
+            <p style="font-size: 12px; color: var(--on-surface-variant); line-height: 1.5;">
+              To install this as a native application, open your browser drawer and select <strong>"Add to Home screen"</strong>. Supported offline.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= BOTTOM NAV BAR ================= -->
+    <nav class="bottom-nav">
+      <a class="bottom-nav-item active" data-view="dashboard">
+        <div class="nav-icon-wrapper">
+          <span class="material-symbols-rounded">dashboard</span>
+        </div>
+        <span>Home</span>
+      </a>
+      <a class="bottom-nav-item" data-view="calc">
+        <div class="nav-icon-wrapper">
+          <span class="material-symbols-rounded">calculate</span>
+        </div>
+        <span>Calculator</span>
+      </a>
+      <a class="bottom-nav-item" data-view="library">
+        <div class="nav-icon-wrapper">
+          <span class="material-symbols-rounded">menu_book</span>
+        </div>
+        <span>Library</span>
+      </a>
+      <a class="bottom-nav-item" data-view="settings">
+        <div class="nav-icon-wrapper">
+          <span class="material-symbols-rounded">settings</span>
+        </div>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- ================= MODAL DRAWERS ================= -->
+    
+    <!-- 1. Add Food to Calculator Sheet -->
+    <div class="bottom-sheet-overlay" id="overlay-add-food">
+      <div class="bottom-sheet" id="sheet-add-food">
+        <div class="bottom-sheet-handle"></div>
+        <div class="bottom-sheet-header">
+          <h3 class="headline" style="font-size: 18px;">Select Food to Add</h3>
+          <button class="icon-btn" id="btn-close-food-sheet">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+        <div class="form-group" style="padding: 0 4px; margin-bottom: 8px;">
+          <input type="text" id="sheet-food-search" class="form-input" placeholder="Search food to add...">
+        </div>
+        <div class="bottom-sheet-content" id="food-sheet-list">
+          <!-- Food items generated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Add Custom Food Item Sheet -->
+    <div class="bottom-sheet-overlay" id="overlay-custom-item">
+      <div class="bottom-sheet" id="sheet-custom-item">
+        <div class="bottom-sheet-handle"></div>
+        <div class="bottom-sheet-header">
+          <h3 class="headline" style="font-size: 18px;">Create Custom Food Item</h3>
+          <button class="icon-btn" id="btn-close-custom-sheet">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+        <div class="bottom-sheet-content">
+          <div class="form-group">
+            <label class="form-label">Food Name</label>
+            <input type="text" id="custom-item-name" class="form-input" placeholder="e.g. Turkey Jerky">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="custom-item-category" class="form-input" style="appearance: none;">
+              <option value="vegetable">Vegetable</option>
+              <option value="meat">Meat / Protein</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Calories (kcal/100g)</label>
+              <input type="number" id="custom-item-calories" class="form-input" placeholder="e.g. 120">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Protein (g/100g)</label>
+              <input type="number" id="custom-item-protein" class="form-input" placeholder="e.g. 20">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Carbs (g/100g)</label>
+              <input type="number" id="custom-item-carbs" class="form-input" placeholder="e.g. 5">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fat (g/100g)</label>
+              <input type="number" id="custom-item-fat" class="form-input" placeholder="e.g. 2">
+            </div>
+          </div>
+
+          <button class="md3-btn btn-filled btn-full" id="btn-save-custom-item" style="margin-top: 12px;">
+            <span class="material-symbols-rounded">add_circle</span> Add to Database
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Enter Weight Modal Sheet -->
+    <div class="bottom-sheet-overlay" id="overlay-enter-weight">
+      <div class="bottom-sheet" id="sheet-enter-weight">
+        <div class="bottom-sheet-handle"></div>
+        <div class="bottom-sheet-header">
+          <h3 class="headline" id="weight-sheet-title" style="font-size: 18px;">Enter Weight</h3>
+          <button class="icon-btn" id="btn-close-weight-sheet">
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+        <div class="bottom-sheet-content">
+          <div class="md3-card" style="background-color: var(--surface-container-low); border: none; padding: 12px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px;">
+            <span class="material-symbols-rounded" id="weight-food-icon" style="font-size: 28px; color: var(--primary);">eco</span>
+            <div>
+              <div id="weight-food-name" style="font-weight: 600; font-size: 15px;">Food Name</div>
+              <div id="weight-food-macros" style="font-size: 11px; color: var(--on-surface-variant);">0 kcal • P: 0g C: 0g F: 0g (per 100g)</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="display: flex; justify-content: space-between;">
+              <span>Amount Consumed</span>
+              <span style="font-weight: 600; color: var(--primary);" id="weight-display-val">100g</span>
+            </label>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <input type="range" id="weight-slider" min="1" max="1000" value="100" class="weight-slider" style="flex: 1; accent-color: var(--primary);">
+              <input type="number" id="weight-number-input" class="form-input" value="100" min="1" max="1000" style="width: 80px; text-align: center; padding: 8px;">
+            </div>
+          </div>
+
+          <!-- Dynamic Nutrition Calculation preview -->
+          <div style="display: flex; justify-content: space-around; background: var(--surface-container-highest); padding: 10px; border-radius: 12px; margin-bottom: 20px; font-size: 12px;">
+            <div>Calories: <strong id="weight-calc-cals" style="color: var(--primary);">0 kcal</strong></div>
+            <div>P: <strong id="weight-calc-prot">0g</strong></div>
+            <div>C: <strong id="weight-calc-carbs">0g</strong></div>
+            <div>F: <strong id="weight-calc-fat">0g</strong></div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button class="md3-btn btn-tonal" id="btn-cancel-weight" style="flex: 1;">Cancel</button>
+            <button class="md3-btn btn-filled" id="btn-confirm-weight" style="flex: 1;">
+              <span class="material-symbols-rounded" style="font-size: 18px;">add</span> Add to Log
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Database & Logic Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

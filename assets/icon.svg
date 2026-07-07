@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="#14101c" />
+  
+  <!-- Outer Glow Circle -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#bd93f9" stroke-width="8" opacity="0.15" />
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#bd93f9" stroke-width="4" opacity="0.1" />
+
+  <!-- Stylized Flame (Calorie burning theme) -->
+  <path d="M256 90 
+           C290 140, 360 170, 360 270 
+           C360 340, 310 390, 256 390 
+           C202 390, 152 340, 152 270 
+           C152 180, 210 140, 256 90 Z" 
+        fill="url(#grad-flame)" />
+
+  <!-- Inner Flame Core -->
+  <path d="M256 180 
+           C275 210, 310 230, 310 280 
+           C310 320, 285 350, 256 350 
+           C227 350, 202 320, 202 280 
+           C202 230, 235 210, 256 180 Z" 
+        fill="url(#grad-core)" />
+
+  <!-- Meat Bone Outline Accent (Left side Overlay) -->
+  <path d="M190 280 Q170 300, 180 320 T210 300 Z" fill="#ff79c6" opacity="0.8" />
+  
+  <!-- Broccoli Leaf Outline Accent (Right side Overlay) -->
+  <path d="M310 300 Q330 290, 340 310 T310 330 Z" fill="#50fa7b" opacity="0.8" />
+
+  <!-- Gradient Definitions -->
+  <defs>
+    <!-- Vibrant Material Orange/Pink Gradient for Flame -->
+    <linearGradient id="grad-flame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff79c6" />
+      <stop offset="50%" stop-color="#ff5555" />
+      <stop offset="100%" stop-color="#ffb86c" />
+    </linearGradient>
+    
+    <!-- Warm Yellow Core Gradient -->
+    <linearGradient id="grad-core" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f1fa8c" />
+      <stop offset="100%" stop-color="#ffb86c" />
+    </linearGradient>
+  </defs>
+</svg>

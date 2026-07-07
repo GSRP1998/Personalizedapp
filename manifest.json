@@ -1,0 +1,24 @@
+{
+  "short_name": "NutriCalc",
+  "name": "NutriCalc Android - Calorie Tracker",
+  "description": "Calculate and track daily calories of combined vegetables and meats by weight.",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "index.html",
+  "background_color": "#14101c",
+  "theme_color": "#14101c",
+  "display": "standalone",
+  "orientation": "portrait"
+}
