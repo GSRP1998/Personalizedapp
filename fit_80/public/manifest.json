@@ -1,0 +1,22 @@
+{
+  "short_name": "Fit to 80",
+  "name": "Fit to 80 | Offline Fitness Coach",
+  "description": "Premium Offline-First Fitness Coach. Achieve your target weight of 80 kg completely offline.",
+  "icons": [
+    {
+      "src": "FitTo80_App_Icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "FitTo80_App_Icon_512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "display": "standalone",
+  "orientation": "portrait"
+}
