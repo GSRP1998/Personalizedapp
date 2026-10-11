@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ScamSense</string>
+    <string name="title_activity_main">ScamSense</string>
+    <string name="package_name">com.scamsense.app</string>
+    <string name="custom_url_scheme">com.scamsense.app</string>
+</resources>

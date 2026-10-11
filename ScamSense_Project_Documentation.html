@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamSense - Project Documentation & Specifications</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --bg-light: #f8fafc;
+      --border: #e2e8f0;
+      --red: #dc2626;
+      --orange: #d97706;
+      --blue: #0284c7;
+      --green: #16a34a;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: #ffffff;
+      margin: 0;
+      padding: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header-box {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .header-box h1 {
+      font-size: 2.2rem;
+      margin: 0 0 6px 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-box p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+
+    .meta-table td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .meta-table td strong {
+      color: var(--primary-dark);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+      margin-top: 35px;
+      margin-bottom: 15px;
+    }
+
+    p, li {
+      font-size: 0.98rem;
+      color: #334155;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    table.data-table th {
+      background-color: var(--bg-light);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .badge-red { color: var(--red); font-weight: bold; }
+    .badge-orange { color: var(--orange); font-weight: bold; }
+    .badge-blue { color: var(--blue); font-weight: bold; }
+    .badge-green { color: var(--green); font-weight: bold; }
+
+    .code-box {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      margin: 15px 0;
+      white-space: pre-wrap;
+    }
+
+    .footer {
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body { padding: 20px; max-width: 100%; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="margin-bottom: 20px; text-align: right;">
+    <button onclick="window.print()" style="background: #4f46e5; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+      🖨️ Save as PDF / Print
+    </button>
+  </div>
+
+  <div class="header-box">
+    <h1>🛡️ ScamSense — Mobile Application Specifications</h1>
+    <p>AI-Era Scam & Investment Literacy Mobile Application for Teens</p>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td><strong>Application Name:</strong> ScamSense</td>
+      <td><strong>Version:</strong> v2.4 (Mobile Native)</td>
+    </tr>
+    <tr>
+      <td><strong>Target Audience:</strong> Teens & Gen-Z (Digital Safety)</td>
+      <td><strong>Executable Output:</strong> <code>ScamSense.apk</code> (5.5 MB)</td>
+    </tr>
+  </table>
+
+  <h2>1. Executive Summary</h2>
+  <p>
+    <strong>ScamSense</strong> is an AI-era scam detection and investment literacy mobile application created for teenagers and young adults. As digital fraud, phishing, fake job offers, and crypto traps become increasingly sophisticated, ScamSense empowers teens with real-time heuristic AI pattern scanning to detect scam messages, URLs, and screenshots, paired with gamified financial literacy.
+  </p>
+
+  <h2>2. Technical Specifications</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Specification Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Frontend Framework</strong></td>
+        <td>React 19 (ES Modules syntax)</td>
+      </tr>
+      <tr>
+        <td><strong>Styling & Design Tokens</strong></td>
+        <td>Vanilla CSS3, Glassmorphism Tokens, Google Fonts (<em>Outfit</em>, <em>Plus Jakarta Sans</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Iconography</strong></td>
+        <td>Lucide React Icons (<code>Shield</code>, <code>Bell</code>, <code>BookOpen</code>, <code>Search</code>, <code>ShieldAlert</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Build Tooling</strong></td>
+        <td>Vite 8.3 with HMR</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile Runtime</strong></td>
+        <td>Capacitor 8 (Android Native Integration)</td>
+      </tr>
+      <tr>
+        <td><strong>Offline Service Worker</strong></td>
+        <td>Network-First Service Worker (<code>sw.js</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Output Executable</strong></td>
+        <td><code>ScamSense.apk</code> (5.5 MB standalone Android APK)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Heuristic AI Analysis Rules</h2>
+  <p>The core analysis engine evaluates inputs across 5 primary safety vectors:</p>
+  <ul>
+    <li><strong>Panic & Urgency Detection (+25 Risk Score):</strong> Detects pressure keywords (<em>"urgent"</em>, <em>"immediately"</em>, <em>"suspended"</em>, <em>"within 15 mins"</em>).</li>
+    <li><strong>Upfront Fee & Prize Traps (+30 Risk Score):</strong> Detects payment hooks (<em>"won"</em>, <em>"congratulations"*, *"₹50,000"*, *"processing fee"*, *"pay ₹999"</em>).</li>
+    <li><strong>Phishing Link Inspection (+30 Risk Score):</strong> Flags suspicious TLDs (<code>.tk</code>, <code>.info</code>, <code>.xyz</code>) and fake login endpoints.</li>
+    <li><strong>Crypto & Remote Work Traps (+25 Risk Score):</strong> Flags impossible returns (<em>"300% daily return"</em>, <em>"secret trading bot"</em>).</li>
+    <li><strong>Authentic Safeguards (-50 Risk Score):</strong> Recognizes bank OTP disclaimers and educational domains (<code>.edu</code>, <code>.gov</code>).</li>
+  </ul>
+
+  <h2>4. Verdict Levels Standard</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Verdict</th>
+        <th>Risk Score</th>
+        <th>Badge</th>
+        <th>Recommended User Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>High Risk</strong></td>
+        <td>50% - 98%</td>
+        <td class="badge-red">🚨 Red</td>
+        <td>Do NOT click links. Block sender & report to community DB.</td>
+      </tr>
+      <tr>
+        <td><strong>Be Careful</strong></td>
+        <td>25% - 49%</td>
+        <td class="badge-orange">⚠️ Orange</td>
+        <td>Exercise caution. Double-check sender email/domain manually.</td>
+      </tr>
+      <tr>
+        <td><strong>Verify</strong></td>
+        <td>6% - 24%</td>
+        <td class="badge-blue">❓ Blue</td>
+        <td>Check official website manually by typing URL.</td>
+      </tr>
+      <tr>
+        <td><strong>Looks Safe</strong></td>
+        <td>0% - 5%</td>
+        <td class="badge-green">✅ Green</td>
+        <td>No red flags found. Maintain digital hygiene.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. How to Install & Run</h2>
+  <div class="code-box">
+1. Android Emulator / Phone:
+   - Drag and drop 'ScamSense.apk' onto the emulator screen to install.
+
+2. Web Browser Preview:
+   - Run 'npm run dev' and open http://localhost:5173/
+  </div>
+
+  <div class="footer">
+    ScamSense Project Documentation • Generated October 10, 2026
+  </div>
+
+</body>
+</html>
