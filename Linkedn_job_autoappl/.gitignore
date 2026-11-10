@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+
+# Databases & User Uploads
+backend/data/*.db
+backend/data/*.db-journal
+backend/uploads/resumes/*
+!backend/uploads/resumes/.gitkeep
+
+# Credentials & Environment
+.env
+backend/.env
+credentials/client_secret.json
+credentials/token.json
+backend/credentials/client_secret.json
+backend/credentials/token.json
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+.npm
+.eslintcache
+frontend/dist/
+.DS_Store
+Thumbs.db
+
